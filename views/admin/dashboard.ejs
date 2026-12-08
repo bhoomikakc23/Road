@@ -1,0 +1,18 @@
+<%- include('../partials/adminHeader') %>
+<h1 class="h3 mb-3">Dashboard</h1>
+<div class="row g-3">
+  <% [['Total courses', stats.total], ['After 10th', stats.a10], ['After 12th', stats.a12], ['Source records', stats.source], ['Source-only (unverified)', stats.sourceOnly], ['Verified', stats.verified], ['Admin/CSV added', stats.custom], ['Categories', stats.cats], ['Roadmaps', stats.roadmaps]].forEach(s => { %>
+    <div class="col-6 col-md-4 col-xl-2"><div class="stat-card"><div class="stat-n"><%= s[1] %></div><div class="small"><%= s[0] %></div></div></div><% }) %>
+</div>
+<div class="card mt-4"><div class="card-body">
+  <h2 class="h5">Source data validation</h2>
+  <% if (!report) { %><p class="text-muted mb-0">No import report yet. Run <code>npm run import</code>.</p>
+  <% } else { %>
+    <p class="mb-1">Last run: <%= report.runAt %> (<%= report.mode %>)</p>
+    <p class="mb-1">After 10th: <%= report.inDb.after10 %> / <%= report.expected.after10 %> · KEA: <%= report.inDb.kea %> / <%= report.expected.kea %> · Total: <%= report.inDb.total %> / <%= report.expected.total %></p>
+    <p class="mb-2"><span class="badge <%= report.success ? 'bg-success' : 'bg-danger' %>"><%= report.success ? 'All source records accounted for' : 'NOT successful' %></span></p>
+    <% report.warnings.forEach(w => { %><div class="alert alert-warning py-2 small"><%= w %></div><% }) %>
+    <% if (report.missing.length) { %><div class="alert alert-danger py-2 small">Missing: <%= report.missing.map(m => m.category + ' #' + m.originalSerialNumber).join('; ') %></div><% } %>
+  <% } %>
+</div></div>
+<%- include('../partials/adminFooter') %>

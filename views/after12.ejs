@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="page-head"><div class="container"><h1>After 12th – KEA Course List</h1><p class="mb-0"><%= total %> entries across <%= groups.length %> institution types.</p></div></div>
+<div class="container mt-4">
+  <input type="search" id="liveFilter" class="form-control mb-3" placeholder="Filter the list on this page (e.g. BBA, nursing)…">
+  <div class="d-flex flex-wrap gap-2 mb-3"><% groups.forEach((g, i) => { %><a class="btn btn-sm btn-outline-pf" href="#cat<%= i %>"><%= g.name %> (<%= g.courses.length %>)</a><% }) %></div>
+  <% groups.forEach((g, i) => { %>
+    <section id="cat<%= i %>" class="mb-5 group-block">
+      <h2 class="section-title"><%= g.name %> <small class="text-muted">(<%= g.courses.length %>)</small></h2>
+      <div class="row g-3"><% g.courses.forEach(c => { %><%- include('partials/courseCard', { c, selectable: true }) %><% }) %></div>
+    </section>
+  <% }) %>
+</div>
+<%- include('partials/compareBar') %>
+<%- include('partials/footer') %>

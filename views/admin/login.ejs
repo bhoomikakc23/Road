@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="container py-5"><div class="row justify-content-center"><div class="col-md-5 col-lg-4">
+  <div class="card shadow-sm"><div class="card-body p-4">
+    <h1 class="h4 mb-3">Admin Login</h1>
+    <% if (error) { %><div class="alert alert-danger py-2"><%= error %></div><% } %>
+    <form method="post" action="/admin/login">
+      <div class="mb-3"><label class="form-label">Email</label><input type="email" name="email" class="form-control" required autocomplete="username"></div>
+      <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required autocomplete="current-password"></div>
+      <button class="btn btn-pf w-100">Sign in</button>
+    </form>
+  </div></div>
+</div></div></div>
+<%- include('../partials/footer') %>

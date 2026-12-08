@@ -1,0 +1,41 @@
+<%- include('../partials/adminHeader') %>
+<% const c = course || {}; const isEdit = !!(course && course._id); const locked = isEdit && c.isSourceRecord;
+   const L = a => (Array.isArray(a) ? a : String(a || '').split(/\r?\n/)).join('\n'); %>
+<h1 class="h3 mb-3"><%= isEdit ? 'Edit course' : 'Add course' %></h1>
+<% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+<% if (locked) { %>
+<div class="card mb-3 border-secondary"><div class="card-header bg-light">Original source data (locked – never overwritten)</div>
+  <div class="card-body small row">
+    <div class="col-md-3"><strong>Record ID</strong><br><%= c.recordId %></div>
+    <div class="col-md-2"><strong>Source no.</strong><br><%= c.originalSerialNumber %></div>
+    <div class="col-md-4"><strong>Original name</strong><br><%= c.originalName %></div>
+    <div class="col-md-3"><strong>Level / category / type</strong><br><%= c.educationLevel %> / <%= c.category %> / <%= c.institutionType || '–' %></div>
+    <div class="col-12 mt-2"><strong>Original description</strong><br><%= c.originalDescription || '(blank in source)' %></div>
+  </div></div>
+<% } %>
+<form method="post" action="<%= isEdit ? '/admin/courses/' + c._id : '/admin/courses' %>" class="row g-3">
+  <% if (!locked) { %>
+    <div class="col-md-5"><label class="form-label">Original course name *</label><input class="form-control" name="originalName" value="<%= c.originalName || '' %>" <%= isEdit ? 'readonly' : 'required' %>></div>
+    <div class="col-md-2"><label class="form-label">Source no.</label><input type="number" class="form-control" name="originalSerialNumber" value="<%= c.originalSerialNumber || '' %>" <%= isEdit ? 'readonly' : '' %>></div>
+    <div class="col-md-2"><label class="form-label">Level *</label><select class="form-select" name="educationLevel"><% ['After 10th','After 12th'].forEach(l => { %><option <%= c.educationLevel === l ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+    <div class="col-md-3"><label class="form-label">Category *</label><input class="form-control" name="category" list="cats" value="<%= c.category || '' %>" required>
+      <datalist id="cats"><% categories.forEach(k => { %><option value="<%= k.name %>"><% }) %></datalist></div>
+    <div class="col-md-3"><label class="form-label">Institution type</label><input class="form-control" name="institutionType" value="<%= c.institutionType || '' %>"></div>
+  <% } %>
+  <div class="col-md-4"><label class="form-label">Display name</label><input class="form-control" name="displayName" value="<%= c.displayName || '' %>"></div>
+  <div class="col-md-2"><label class="form-label">Abbreviation</label><input class="form-control" name="abbreviation" value="<%= c.abbreviation || '' %>"></div>
+  <div class="col-md-4"><label class="form-label">Full course name</label><input class="form-control" name="fullName" value="<%= c.fullName || '' %>"></div>
+  <div class="col-md-2"><label class="form-label">Academic year</label><input class="form-control" name="academicYear" value="<%= c.academicYear || '' %>" placeholder="e.g. 2026-27"></div>
+  <div class="col-md-6"><label class="form-label">Introduction</label><textarea class="form-control" rows="3" name="introduction"><%= c.introduction || '' %></textarea></div>
+  <div class="col-md-6"><label class="form-label">Description (verified)</label><textarea class="form-control" rows="3" name="description"><%= c.description || '' %></textarea></div>
+  <div class="col-md-3"><label class="form-label">Duration</label><input class="form-control" name="duration" value="<%= c.duration || '' %>"></div>
+  <div class="col-md-9"><label class="form-label">Eligibility</label><textarea class="form-control" rows="2" name="eligibility"><%= c.eligibility || '' %></textarea></div>
+  <div class="col-12"><label class="form-label">Admission procedure</label><textarea class="form-control" rows="3" name="admissionProcess"><%= c.admissionProcess || '' %></textarea></div>
+  <% [['requiredSubjects','Required subjects'],['entranceExamination','Entrance examinations'],['subjectsStudied','Subjects studied'],['skills','Important skills'],['higherStudies','Higher studies'],['careerOptions','Career opportunities'],['jobRoles','Job roles'],['furtherSpecialization','Further specialization'],['officialReferences','Official references (URLs / notes)']].forEach(f => { %>
+    <div class="col-md-4"><label class="form-label"><%= f[1] %> <small class="text-muted">(one per line)</small></label><textarea class="form-control" rows="3" name="<%= f[0] %>"><%= L(c[f[0]]) %></textarea></div>
+  <% }) %>
+  <div class="col-md-4"><label class="form-label">Source reference</label><input class="form-control" name="sourceDocument" value="<%= c.sourceDocument || '' %>"></div>
+  <div class="col-md-3"><label class="form-label">Verification status</label><select class="form-select" name="verificationStatus"><% VERIFICATION.forEach(v => { %><option <%= (c.verificationStatus || 'pending') === v ? 'selected' : '' %>><%= v %></option><% }) %></select></div>
+  <div class="col-12"><button class="btn btn-pf">Save</button> <a class="btn btn-link" href="/admin/courses">Cancel</a></div>
+</form>
+<%- include('../partials/adminFooter') %>

@@ -1,0 +1,139 @@
+
+<%- include('../partials/header') %>
+
+<section class="container py-5">
+
+  <!-- Welcome Section -->
+  <div class="p-4 p-md-5 rounded-4 text-white mb-5"
+       style="background: linear-gradient(120deg, #123653, #087f83);">
+
+    <h1 class="fw-bold">
+      Welcome, <%= student.name %>!
+    </h1>
+
+    <p class="lead mb-0">
+      Your educational journey starts here. Let's plan your future.
+    </p>
+
+  </div>
+
+  <h2 class="section-title mb-4">
+    Your Student Dashboard
+  </h2>
+
+  <div class="row g-4">
+
+    <!-- Course-Based Roadmap -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 h-100 rounded-4">
+        <div class="card-body p-4">
+
+          <span class="badge bg-success mb-3">Available</span>
+
+          <h3 class="h4">Course-Based Roadmap</h3>
+
+          <p class="text-muted">
+            Choose a course and discover educational steps,
+            eligibility, admission process and career opportunities.
+          </p>
+
+          <a href="/student/roadmap/course"
+             class="btn btn-warning">
+            Choose Course
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Interest-Based Roadmap -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 h-100 rounded-4">
+        <div class="card-body p-4">
+
+          <span class="badge bg-secondary mb-3">Coming Soon</span>
+
+          <h3 class="h4">Interest-Based Roadmap</h3>
+
+          <p class="text-muted">
+            Discover suitable courses and career opportunities
+            based on your personal interests.
+          </p>
+
+          <button class="btn btn-outline-secondary" disabled>
+            Coming Soon
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Explore Courses -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 h-100 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="h4">Explore Courses</h3>
+
+          <p class="text-muted">
+            Browse educational opportunities available after
+            10th and 12th.
+          </p>
+
+          <a href="/courses" class="btn btn-outline-primary">
+            Explore Courses
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- My Saved Roadmaps -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 h-100 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="h4">My Saved Roadmaps</h3>
+
+          <p class="text-muted">
+            View, revisit and manage your previously generated
+            educational roadmaps.
+          </p>
+
+          <a href="/student/my-roadmaps"
+             class="btn btn-outline-primary">
+            View My Roadmaps
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Account -->
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 h-100 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="h4">My Account</h3>
+
+          <p class="text-muted">
+            <strong>Name:</strong> <%= student.name %><br>
+            <strong>Email:</strong> <%= student.email %>
+          </p>
+
+          <form action="/student/logout" method="POST">
+            <button type="submit"
+                    class="btn btn-outline-danger">
+              Logout
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<%- include('../partials/footer') %>

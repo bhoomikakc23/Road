@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-4 fw-bold">Your Future Starts With the Right Path</h1>
+        <p class="lead">Discover educational opportunities, explore courses and build your future with the right educational roadmap.</p>
+        <a href="/courses" class="btn btn-warning btn-lg me-2">Explore Courses</a>
+        <a href="#how" class="btn btn-outline-light btn-lg">How it works</a>
+        <p class="mt-3 small opacity-75"><%= total %> courses loaded from our database</p>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <svg viewBox="0 0 360 260" class="w-100" role="img" aria-label="Path illustration">
+          <path d="M20 230 C 90 230, 80 150, 150 150 S 240 80, 330 40" fill="none" stroke="#FFC93C" stroke-width="8" stroke-dasharray="14 12" stroke-linecap="round"/>
+          <circle cx="20" cy="230" r="14" fill="#14B8A6"/><circle cx="150" cy="150" r="14" fill="#E9E3FF"/><circle cx="330" cy="40" r="18" fill="#FFC93C"/>
+          <text x="40" y="215" fill="#fff" font-size="14">Class 10</text><text x="165" y="135" fill="#fff" font-size="14">Class 12</text><text x="250" y="30" fill="#fff" font-size="14">Career</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container choose">
+  <div class="row g-4">
+    <div class="col-md-6"><div class="card big-card teal h-100"><div class="card-body p-4">
+      <h2>AFTER 10TH</h2><p>Explore PUC, Diploma, Polytechnic, Paramedical, ITI and Vocational courses.</p>
+      <a href="/after-10th" class="btn btn-light">Explore After 10th</a></div></div></div>
+    <div class="col-md-6"><div class="card big-card purple h-100"><div class="card-body p-4">
+      <h2>AFTER 12TH</h2><p>Explore Degree, Medical, Professional, Technical and other educational courses.</p>
+      <a href="/after-12th" class="btn btn-light">Explore After 12th</a></div></div></div>
+  </div>
+</section>
+
+<section class="container mt-5">
+  <h2 class="section-title">Popular courses</h2>
+  <div class="row g-3"><% popular.forEach(c => { %><%- include('partials/courseCard', { c, selectable: false }) %><% }) %></div>
+  <% if (!popular.length) { %><p class="text-muted">Run <code>npm run import</code> to load the course data.</p><% } %>
+</section>
+
+<section class="container mt-5">
+  <h2 class="section-title">Explore educational categories</h2>
+  <div class="row g-3">
+    <% categories.forEach(cat => { %>
+      <div class="col-6 col-md-4 col-lg-3"><a class="card cat-card h-100 text-decoration-none" href="/courses?level=<%= encodeURIComponent(cat.educationLevel) %>&category=<%= encodeURIComponent(cat.name) %>">
+        <div class="card-body"><div class="small text-muted"><%= cat.educationLevel %></div><div class="fw-semibold"><%= cat.name %></div><div class="badge badge-cat mt-2"><%= cat.count %> courses</div></div></a></div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container mt-5" id="how">
+  <h2 class="section-title">How PathFinder works</h2>
+  <div class="row g-3 text-center">
+    <% [['1','Pick your stage','After 10th or After 12th'],['2','Browse or search','Filter by category, level or career'],['3','Read the details','Eligibility, subjects and careers where verified'],['4','Compare & plan','Compare courses and follow the roadmap']].forEach(s => { %>
+      <div class="col-6 col-lg-3"><div class="step-card"><div class="step-no"><%= s[0] %></div><h3 class="h6"><%= s[1] %></h3><p class="small mb-0"><%= s[2] %></p></div></div><% }) %>
+  </div>
+</section>
+
+<section class="container mt-5">
+  <h2 class="section-title">Why choose PathFinder?</h2>
+  <div class="row g-3">
+    <% [['Complete lists','Every course from the After 10th list and the 199-entry KEA list.'],['Honest information','If we have not verified something, we say so instead of guessing.'],['No sign-up','Explore everything without registering.'],['Karnataka focus','Built around KEA and Karnataka pathways.']].forEach(s => { %>
+      <div class="col-md-6 col-lg-3"><div class="why-card h-100"><h3 class="h6"><%= s[0] %></h3><p class="small mb-0"><%= s[1] %></p></div></div><% }) %>
+  </div>
+</section>
+
+<section class="container mt-5">
+  <h2 class="section-title">Educational journey</h2>
+  <div class="journey">
+    <% ['Class 10 (SSLC)','PUC / Diploma / ITI','Class 12 (PUC)','Degree / Professional','Higher Studies','Career'].forEach(s => { %><div class="journey-step"><%= s %></div><% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,91 @@
+
+<%- include('../partials/header') %>
+
+<section class="container py-5">
+
+  <div class="text-center mb-5">
+    <span class="badge bg-success mb-3">
+      Roadmap Generated Successfully
+    </span>
+
+    <h1 class="fw-bold">Your Educational Roadmap</h1>
+
+    <p class="text-muted">
+      Follow these steps to plan your educational journey.
+    </p>
+  </div>
+
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body p-4">
+
+      <h2 class="h4 fw-bold">
+        <%= roadmap.title %>
+      </h2>
+
+      <p class="text-muted mb-1">
+        Education Level: <%= course.educationLevel %>
+      </p>
+
+      <p class="text-muted mb-0">
+        Category: <%= course.category %>
+      </p>
+
+    </div>
+  </div>
+
+  <h2 class="section-title mb-4">Your Roadmap Steps</h2>
+
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+
+      <% roadmap.steps.forEach((step, index) => { %>
+
+        <div class="card shadow-sm border-0 rounded-4 mb-3">
+
+          <div class="card-body p-4">
+
+            <div class="d-flex gap-3 align-items-start">
+
+              <div class="rounded-circle d-flex align-items-center
+                          justify-content-center text-white flex-shrink-0"
+                   style="width:42px;height:42px;background:#087f83;">
+                <strong><%= index + 1 %></strong>
+              </div>
+
+              <div>
+                <h3 class="h5 fw-bold">
+                  <%= step.label %>
+                </h3>
+
+                <p class="text-muted mb-0">
+                  <%= step.note %>
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      <% }) %>
+
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+
+    <a href="/student/roadmap/course"
+       class="btn btn-warning me-2">
+      Generate Another Roadmap
+    </a>
+
+    <a href="/student/dashboard"
+       class="btn btn-outline-primary">
+      Dashboard
+    </a>
+
+  </div>
+
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="page-head"><div class="container"><h1>Compare Courses</h1><p class="mb-0">Only fields with available information are shown.</p></div></div>
+<div class="container mt-4">
+  <% if (courses.length < 2) { %>
+    <div class="alert alert-info">Select two or more courses using the “Compare” checkboxes on any course list, then press “Compare selected”.
+      <% if (courses.length === 1) { %><br>Currently selected: <strong><%= courses[0].displayName %></strong>. Add at least one more.<% } %></div>
+    <a class="btn btn-pf" href="/courses">Browse courses</a>
+  <% } else { %>
+  <div class="table-responsive"><table class="table table-bordered bg-white compare-table">
+    <thead><tr><th>Field</th><% courses.forEach(c => { %><th><a href="/courses/<%= c._id %>"><%= c.displayName || c.originalName %></a></th><% }) %></tr></thead>
+    <tbody>
+      <% rows.forEach(([label, key]) => { %><tr><th><%= label %></th>
+        <% courses.forEach(c => { const v = c[key]; %><td><% if (Array.isArray(v) ? v.length : v) { %><%= Array.isArray(v) ? v.join(', ') : v %><% } else { %><span class="text-muted">Information not yet available.</span><% } %></td><% }) %></tr><% }) %>
+    </tbody></table></div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

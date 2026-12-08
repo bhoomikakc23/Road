@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<div class="page-head"><div class="container"><h1>Explore Courses</h1><p class="mb-0">Search by name, abbreviation, category, institution type, level or career.</p></div></div>
+<div class="container mt-4">
+  <form method="get" action="/courses" class="row g-2 mb-3">
+    <div class="col-md-6"><input class="form-control" name="q" value="<%= query.q %>" placeholder="Search e.g. BBA, nursing, engineer…"></div>
+    <div class="col-md-3"><select class="form-select" name="level"><option value="">All levels</option>
+      <% ['After 10th','After 12th'].forEach(l => { %><option <%= query.level === l ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+    <div class="col-md-3"><button class="btn btn-pf w-100">Search</button></div>
+    <% if (query.category) { %><input type="hidden" name="category" value="<%= query.category %>"><% } %>
+  </form>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm <%= !query.level && !query.category ? 'btn-pf' : 'btn-outline-pf' %>" href="/courses">All</a>
+    <% FILTERS.forEach(f => { const href = '/courses?' + (f.level ? 'level=' + encodeURIComponent(f.level) : 'category=' + encodeURIComponent(f.category)) + (query.q ? '&q=' + encodeURIComponent(query.q) : '');
+         const active = f.level ? query.level === f.level && !query.category : query.category === f.category; %>
+      <a class="btn btn-sm <%= active ? 'btn-pf' : 'btn-outline-pf' %>" href="<%= href %>"><%= f.label %></a><% }) %>
+  </div>
+  <p class="text-muted"><%= total %> result<%= total === 1 ? '' : 's' %></p>
+  <div class="row g-3"><% courses.forEach(c => { %><%- include('partials/courseCard', { c, selectable: true }) %><% }) %></div>
+  <% if (!courses.length) { %><div class="alert alert-light border">No courses match your search.</div><% } %>
+  <% if (pages > 1) { const base = '/courses?' + new URLSearchParams(Object.fromEntries(Object.entries(query).filter(([, v]) => v))).toString(); %>
+    <nav class="mt-4"><ul class="pagination justify-content-center flex-wrap">
+      <% for (let p = 1; p <= pages; p++) { %><li class="page-item <%= p === page ? 'active' : '' %>"><a class="page-link" href="<%= base %>&page=<%= p %>"><%= p %></a></li><% } %>
+    </ul></nav>
+  <% } %>
+</div>
+<%- include('partials/compareBar') %>
+<%- include('partials/footer') %>

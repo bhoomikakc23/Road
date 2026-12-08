@@ -1,0 +1,9 @@
+<%- include('../partials/adminHeader') %>
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">Roadmaps</h1><a href="/admin/roadmaps/new" class="btn btn-pf">+ New roadmap</a></div>
+<table class="table table-sm bg-white align-middle"><thead><tr><th>Title</th><th>Applies to</th><th>Steps</th><th></th></tr></thead>
+<tbody><% roadmaps.forEach(r => { %><tr><td><%= r.title %></td>
+  <td><%= r.course ? 'Course: ' + (r.course.displayName || r.course.originalName) : 'Category default: ' + r.category %></td>
+  <td class="small"><%= r.steps.map(s => s.label).join(' → ') %></td>
+  <td class="text-nowrap"><a class="btn btn-sm btn-outline-pf" href="/admin/roadmaps/<%= r._id %>/edit">Edit</a>
+    <form method="post" action="/admin/roadmaps/<%= r._id %>/delete" class="d-inline" data-confirm="Delete this roadmap?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr><% }) %></tbody></table>
+<%- include('../partials/adminFooter') %>

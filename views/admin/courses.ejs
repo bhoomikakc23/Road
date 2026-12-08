@@ -1,0 +1,21 @@
+<%- include('../partials/adminHeader') %>
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Courses <small class="text-muted">(<%= total %>)</small></h1><a href="/admin/courses/new" class="btn btn-pf">+ Add course</a></div>
+<% if (flash) { %><div class="alert alert-success py-2"><%= flash %></div><% } %>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-5"><input class="form-control" name="q" value="<%= query.q %>" placeholder="Search name, abbreviation, category…"></div>
+  <div class="col-md-2"><select name="level" class="form-select"><option value="">All levels</option><% ['After 10th','After 12th'].forEach(l => { %><option <%= query.level === l ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+  <div class="col-md-3"><select name="status" class="form-select"><option value="">Any status</option><% ['source-only','pending','verified'].forEach(l => { %><option <%= query.status === l ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+  <div class="col-md-2"><button class="btn btn-outline-pf w-100">Search</button></div>
+</form>
+<div class="table-responsive"><table class="table table-sm table-striped bg-white align-middle">
+  <thead><tr><th>Record</th><th>#</th><th>Source name</th><th>Display</th><th>Level</th><th>Category</th><th>Status</th><th></th></tr></thead>
+  <tbody><% courses.forEach(c => { %><tr>
+    <td class="small"><%= c.recordId %></td><td><%= c.originalSerialNumber || '' %></td><td><%= c.originalName %></td><td><%= c.displayName %></td>
+    <td><%= c.educationLevel %></td><td><%= c.category %></td>
+    <td><span class="badge <%= c.verificationStatus === 'verified' ? 'bg-success' : c.verificationStatus === 'pending' ? 'bg-warning text-dark' : 'bg-secondary' %>"><%= c.verificationStatus %></span></td>
+    <td class="text-nowrap"><a class="btn btn-sm btn-outline-pf" href="/admin/courses/<%= c._id %>/edit">Edit</a>
+      <form method="post" action="/admin/courses/<%= c._id %>/delete" class="d-inline" data-confirm="Delete this course?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+  </tr><% }) %></tbody></table></div>
+<% if (pages > 1) { const base = '/admin/courses?' + new URLSearchParams(Object.fromEntries(Object.entries(query).filter(([, v]) => v))).toString(); %>
+  <nav><ul class="pagination flex-wrap"><% for (let p = 1; p <= pages; p++) { %><li class="page-item <%= p === page ? 'active' : '' %>"><a class="page-link" href="<%= base %>&page=<%= p %>"><%= p %></a></li><% } %></ul></nav><% } %>
+<%- include('../partials/adminFooter') %>

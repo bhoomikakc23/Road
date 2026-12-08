@@ -1,0 +1,105 @@
+
+<%- include('../partials/header') %>
+
+<section class="container py-5">
+
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">My Saved Roadmaps</h1>
+    <p class="text-muted">
+      View and manage your educational roadmaps.
+    </p>
+  </div>
+
+  <% if (!roadmaps.length) { %>
+
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body text-center p-5">
+
+        <h3 class="h4">No Saved Roadmaps Yet</h3>
+
+        <p class="text-muted">
+          Generate your first educational roadmap to see it here.
+        </p>
+
+        <a href="/student/roadmap/course"
+           class="btn btn-warning">
+          Generate My Roadmap
+        </a>
+
+      </div>
+    </div>
+
+  <% } else { %>
+
+    <div class="row g-4">
+
+      <% roadmaps.forEach(roadmap => { %>
+
+        <div class="col-md-6 col-lg-4">
+
+          <div class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body p-4">
+
+              <span class="badge bg-success mb-3">
+                <%= roadmap.type === 'course'
+                  ? 'Course-Based'
+                  : 'Interest-Based' %>
+              </span>
+
+              <h3 class="h5 fw-bold">
+                <%= roadmap.title %>
+              </h3>
+
+              <% if (roadmap.course) { %>
+                <p class="text-muted small">
+                  <%= roadmap.course.educationLevel %><br>
+                  <%= roadmap.course.category %>
+                </p>
+              <% } %>
+
+              <p class="text-muted small">
+                Created:
+                <%= new Date(roadmap.createdAt).toLocaleDateString('en-IN') %>
+              </p>
+
+              <div class="d-flex gap-2 flex-wrap">
+
+                <a href="/student/my-roadmaps/<%= roadmap._id %>"
+                   class="btn btn-warning btn-sm">
+                  View Roadmap
+                </a>
+
+                <form
+                  action="/student/my-roadmaps/<%= roadmap._id %>/delete"
+                  method="POST">
+
+                  <button type="submit"
+                          class="btn btn-outline-danger btn-sm">
+                    Delete
+                  </button>
+
+                </form>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+  <% } %>
+
+  <div class="text-center mt-5">
+    <a href="/student/dashboard"
+       class="btn btn-outline-primary">
+      Back to Dashboard
+    </a>
+  </div>
+
+</section>
+
+<%- include('../partials/footer') %>

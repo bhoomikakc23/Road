@@ -1,0 +1,13 @@
+<%- include('../partials/adminHeader') %>
+<% const r = roadmap || {}; const isEdit = !!(r && r._id); %>
+<h1 class="h3 mb-3"><%= isEdit ? 'Edit roadmap' : 'New roadmap' %></h1>
+<% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+<form method="post" action="<%= isEdit ? '/admin/roadmaps/' + r._id : '/admin/roadmaps' %>" class="row g-3">
+  <div class="col-md-6"><label class="form-label">Title *</label><input class="form-control" name="title" value="<%= r.title || '' %>" required></div>
+  <div class="col-md-3"><label class="form-label">Category (default for category)</label><input class="form-control" name="category" value="<%= r.category || '' %>" placeholder="e.g. Technical"></div>
+  <div class="col-md-3"><label class="form-label">Course record ID (optional)</label><input class="form-control" name="courseRecordId" value="<%= courseRecordId %>" placeholder="e.g. KEA-190"></div>
+  <div class="col-12"><label class="form-label">Steps * <small class="text-muted">one per line, optional note after “|” — at least 2 steps</small></label>
+    <textarea class="form-control" rows="8" name="steps" required><%= (r.steps || []).map(s => s.label + (s.note ? ' | ' + s.note : '')).join('\n') %></textarea></div>
+  <div class="col-12"><button class="btn btn-pf">Save</button> <a href="/admin/roadmaps" class="btn btn-link">Cancel</a></div>
+</form>
+<%- include('../partials/adminFooter') %>

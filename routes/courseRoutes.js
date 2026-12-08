@@ -1,0 +1,15 @@
+const router = require('express').Router();
+const c = require('../controllers/courseController');
+const r = require('../controllers/roadmapController');
+router.get('/', c.home);
+router.get('/after-10th', c.after10);
+router.get('/after-12th', c.after12);
+router.get('/courses', c.list);
+router.get('/courses/:id', c.details);
+router.get('/compare', c.compare);
+router.get('/about', c.page('about'));
+router.get('/contact', c.page('contact'));
+router.get('/api/courses', c.apiList);
+router.get('/api/courses/:id', c.apiOne);
+router.get('/api/roadmaps/course/:courseId', r.apiForCourse);
+module.exports = router;

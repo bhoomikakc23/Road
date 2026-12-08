@@ -1,0 +1,14 @@
+<div class="col-sm-6 col-lg-4 col-xl-3 course-item" data-name="<%= ((c.displayName||'') + ' ' + c.originalName + ' ' + (c.abbreviation||'')).toLowerCase() %>">
+  <div class="card course-card h-100">
+    <div class="card-body">
+      <span class="badge badge-cat"><%= c.category %></span>
+      <h3 class="h6 mt-2 mb-1"><%= c.displayName || c.originalName %></h3>
+      <% if (c.displayName && c.displayName !== c.originalName) { %><div class="small text-muted">Source name: <%= c.originalName %></div><% } %>
+      <div class="small text-muted"><% if (c.originalSerialNumber) { %>No. <%= c.originalSerialNumber %> · <% } %><%= c.educationLevel %></div>
+    </div>
+    <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+      <a href="/courses/<%= c._id %>" class="btn btn-sm btn-pf">Details</a>
+      <% if (locals.selectable) { %><label class="small"><input type="checkbox" class="form-check-input compare-check" form="compareForm" name="ids" value="<%= c._id %>"> Compare</label><% } %>
+    </div>
+  </div>
+</div>

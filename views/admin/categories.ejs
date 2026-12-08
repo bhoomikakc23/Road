@@ -1,0 +1,12 @@
+<%- include('../partials/adminHeader') %>
+<h1 class="h3 mb-3">Categories</h1>
+<% if (error) { %><div class="alert alert-warning py-2"><%= error %></div><% } %>
+<form method="post" action="/admin/categories" class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="name" placeholder="New category name" required></div>
+  <div class="col-md-3"><select class="form-select" name="educationLevel"><option>After 10th</option><option>After 12th</option></select></div>
+  <div class="col-md-2"><button class="btn btn-pf">Add</button></div>
+</form>
+<table class="table table-sm bg-white"><thead><tr><th>Name</th><th>Level</th><th>Courses</th><th></th></tr></thead>
+<tbody><% categories.forEach(c => { %><tr><td><%= c.name %></td><td><%= c.educationLevel %></td><td><%= c.count %></td>
+  <td><form method="post" action="/admin/categories/<%= c._id %>/delete" data-confirm="Delete this category?"><button class="btn btn-sm btn-outline-danger" <%= c.count ? 'disabled' : '' %>>Delete</button></form></td></tr><% }) %></tbody></table>
+<%- include('../partials/adminFooter') %>
